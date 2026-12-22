@@ -4,6 +4,7 @@ module.exports = function (eleventyConfig) {
   // URL pública: Netlify la inyecta como URL en el build (domínio propio incluido)
   const siteUrl = (process.env.URL || process.env.DEPLOY_PRIME_URL || "http://localhost:8080").replace(/\/$/, "");
   eleventyConfig.addGlobalData("siteUrl", siteUrl);
+  eleventyConfig.addGlobalData("adminBasicPassword", process.env.ADMIN_BASIC_PASSWORD || "");
 
   // Markdown simple para los textos editables desde el panel
   eleventyConfig.addFilter("markdown", (value) => markdownIt.render(String(value || "")));

@@ -1,0 +1,12 @@
+---
+permalink: /_headers
+eleventyExcludeFromCollections: true
+---
+/admin
+  Cache-Control: no-cache
+{% if adminBasicPassword %}  Basic-Auth: admin:{{ adminBasicPassword }}
+{% endif %}
+/admin/*
+  Cache-Control: no-cache
+{% if adminBasicPassword %}  Basic-Auth: admin:{{ adminBasicPassword }}
+{% endif %}

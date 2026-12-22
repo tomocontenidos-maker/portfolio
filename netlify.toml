@@ -5,16 +5,16 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Panel privado: pide usuario/contraseña antes de cargar el CMS.
-# ⚠️ CAMBIÁ la contraseña antes de publicar. Usá solo caracteres ASCII.
+# Panel privado: la contraseña vive en la variable de entorno
+# ADMIN_BASIC_PASSWORD de Netlify (nunca en el repo).
+# El _headers generado en el build aplica el Basic-Auth.
+# Estas reglas solo evitan caché del config del panel.
 [[headers]]
-  for = "/admin"
+  for = "/admin/config.yml"
   [headers.values]
-    Basic-Auth = "admin:$ADMIN_BASIC_PASSWORD"
     Cache-Control = "no-cache"
 
 [[headers]]
   for = "/admin/*"
   [headers.values]
-    Basic-Auth = "admin:$ADMIN_BASIC_PASSWORD"
     Cache-Control = "no-cache"

@@ -64,15 +64,9 @@ Queda en la carpeta `_site/`.
 
 El panel **no aparece en la web**: no hay link en el footer y la página tiene `noindex`. Queda en `/admin/` y además está protegido con **contraseña** (HTTP Basic Auth).
 
-**Antes de publicar, cambiá la contraseña** en `netlify.toml`:
+**Contraseña del panel:** vive como variable de entorno `ADMIN_BASIC_PASSWORD` en Netlify (Site configuration → Environment variables), **nunca en el repo**. El build genera el `_headers` con esa clave, así el repo puede ser público sin exponerla. Para cambiarla: `netlify env:set ADMIN_BASIC_PASSWORD "tu-clave"` y re-desplegar (usa solo ASCII, sin acentos ni ñ). Usuario: `admin`.
 
-```toml
-Basic-Auth = "admin:CAMBIAR-ESTA-CONTRASENA"
-```
-
-Poné tu usuario y contraseña reales (usá solo caracteres ASCII, sin acentos ni ñ). Subí el cambio a GitHub.
-
-Después:
+El estado actual ya quedó configurado así en Netlify (repo público `tomocontenidos-maker/portfolio`, sitio `tomomedina-portfolio`). Después:
 
 1. Abrí `src/admin/config.yml` y reemplazá esta línea:
 
