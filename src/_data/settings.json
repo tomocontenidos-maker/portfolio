@@ -1,55 +1,4 @@
 {
-  "name": "Tomø Medina",
-  "shortName": "TMØ",
-  "role": "Fotografía · Cine · Ilustración · Palabra",
-  "location": "Córdoba, Argentina",
-  "email": "hola@tomomedina.com",
-  "substack": "https://tomomedina.substack.com/",
-  "social": {
-    "instagram": "https://www.instagram.com/tomomedina/",
-    "youtube": "",
-    "vimeo": "",
-    "threads": "",
-    "linkedin": "",
-    "spotify": ""
-  },
-  "hero": {
-    "cover": "/assets/img/portada.png",
-    "overlay": "claro",
-    "overlayOpacity": 0.94,
-    "kicker": "Portfolio · 2026",
-    "headline": "TOMØ MEDINA",
-    "lead": "Imágenes que cuentan, historias que quedan.",
-    "note": "Realizador audiovisual, fotógrafo, ilustrador y escritor. Córdoba, Argentina.",
-    "availability": "disponible para proyectos",
-    "cta": "Ver trabajos"
-  },
-  "about": {
-    "eyebrow": "Sobre mí",
-    "title": "Hago imágenes con intención.",
-    "body": "Soy **Tomø Medina**, realizador audiovisual, fotógrafo e ilustrador de Córdoba, Argentina. Trabajo entre la imagen y la palabra: construyo piezas para marcas, música, documentales y redes que siempre buscan lo honesto, lo simple y lo que dura.\n\nCreo en la pausa, en el oficio y en las historias que se cuentan despacio. Cuando no estoy detrás de una cámara, escribo, ilustro y camino con un cuaderno.",
-    "portrait": "/assets/img/ph-retrato.svg",
-    "facts": ["Fotografía", "Dirección de arte", "Cine y video", "Ilustración", "Escritura"]
-  },
-  "services": {
-    "eyebrow": "Qué hago",
-    "title": "Trabajo en *varios formatos*.",
-    "intro": "De la idea a la pieza final. Elegí el formato que necesita tu proyecto; casi siempre terminan mezclándose.",
-    "items": [
-      { "tag": "01", "name": "Branding", "description": "Identidad, dirección de arte y sistemas visuales para marcas con algo que decir." },
-      { "tag": "02", "name": "Fotografía", "description": "Campaña, retrato y ensayo documental. Luz natural e imagen honesta." },
-      { "tag": "03", "name": "Video", "description": "Comerciales, cortos y edición de material propio. Dirección, cámara y montaje." },
-      { "tag": "04", "name": "Redes sociales", "description": "Carruseles, animaciones y piezas gráficas pensadas para el feed." },
-      { "tag": "05", "name": "Ilustración", "description": "Dibujo y piezas gráficas para editorial, marca y contenido." },
-      { "tag": "06", "name": "Escritura", "description": "Textos, guiones y newsletter. La palabra también construye imagen." }
-    ]
-  },
-  "substackSection": {
-    "eyebrow": "La newsletter",
-    "title": "Escribo sobre lo que veo.",
-    "body": "En mi Substack publico notas sobre fotografía, cine, activismo y oficio. Sin ruido, con calma. Suscribite y te llega directo al mail.",
-    "cta": "Leer el Substack"
-  },
   "manifesto": {
     "eyebrow": "Manifiesto",
     "title": "Nunca es un mal.",
@@ -59,94 +8,63 @@
   "contact": {
     "eyebrow": "Contacto",
     "title": "¿Hacemos algo juntos?",
-    "body": "Contame qué tenés en mente. Respondo todos los mensajes, incluso los que empiezan con un «quizás».",
+    "body": "Contame qué tenés en mente.",
     "formNote": "Tu mail nunca se comparte."
   },
-  "socialPreview": {
-    "title": "Tomø Medina — Fotografía, cine e ilustración",
-    "description": "Portfolio de Tomø Medina. Realizador audiovisual, fotógrafo e ilustrador de Córdoba, Argentina.",
-    "image": "/assets/img/og-portada.png"
-  },
+  "shortName": "TMØ",
+  "substack": "https://tomomedina.substack.com/",
   "privacy": {
     "title": "Privacidad",
     "body": "Este sitio no usa cookies de seguimiento. Los datos que me envías por el formulario (nombre, mail, asunto y mensaje) se usan solamente para responderte y no se comparten con terceros.\n\nEl formulario se procesa con Netlify Forms, que puede conservar el mensaje en su plataforma para filtrar spam. Si querés que borre tus datos, escribime.",
     "emailLabel": "Consultas sobre tus datos"
   },
+  "name": "Tomø Medina",
+  "social": {
+    "instagram": "https://www.instagram.com/tomomedina/",
+    "youtube": "",
+    "vimeo": "",
+    "threads": "",
+    "linkedin": "",
+    "spotify": ""
+  },
+  "about": {
+    "eyebrow": "Sobre mí",
+    "title": "Hago imágenes con intención.",
+    "body": "Soy **Tomø Medina**, realizador audiovisual, fotógrafo e ilustrador de Córdoba, Argentina. Trabajo entre la imagen y la palabra: construyo piezas para marcas, música, documentales y redes que siempre buscan lo honesto, lo simple y lo que dura.\n\nCreo en la pausa, en el oficio y en las historias que se cuentan despacio. Cuando no estoy detrás de una cámara, escribo, ilustro y camino con un cuaderno.",
+    "portrait": "/assets/img/ph-retrato.svg",
+    "facts": [
+      "Fotografía",
+      "Dirección de arte",
+      "Cine y video",
+      "Ilustración",
+      "Escritura"
+    ]
+  },
   "ui": {
-    "skipLink": "Saltar al contenido",
-    "brandSub": "foto · cine · ilustración",
-    "scroll": "SCROLL",
-    "clientsLabel": "Confiaron en mí",
-    "workDetailPrefix": "Ver detalle",
-    "filtersLabel": "Filtrar trabajos",
-    "personalProject": "Proyecto personal",
     "nav": {
-      "brandAria": "Ir al inicio",
-      "navAria": "Navegación principal",
-      "openMenu": "Abrir menú",
-      "closeMenu": "Cerrar menú",
-      "about": "Sobre mí",
-      "servicios": "Servicios",
-      "portfolio": "Portfolio",
       "substack": "Substack",
-      "manifiesto": "Manifiesto",
+      "portfolio": "Portfolio",
+      "openMenu": "Abrir menú",
+      "navAria": "Navegación principal",
+      "about": "Sobre mí",
       "privacidad": "Privacidad",
-      "cta": "Hablemos"
-    },
-    "sections": {
-      "aboutLabel": "Sobre mí · 01",
-      "servicesLabel": "Servicios · 02",
-      "portfolioLabel": "Portfolio · 03",
-      "portfolioTitle": "Trabajos *seleccionados*",
-      "portfolioIntro": "Branding, fotografía, video y piezas para redes. Una selección de lo que hice con cada cliente.",
-      "newsletterLabel": "La newsletter · 04",
-      "postsLabel": "Últimas notas",
-      "manifestoLabel": "Manifiesto · 05",
-      "contactLabel": "Contacto · 06"
-    },
-    "filters": {
-      "all": "Todo",
-      "branding": "Branding",
-      "fotografia": "Fotografía",
-      "video": "Video",
-      "ilustracion": "Ilustración",
-      "redes": "Redes"
+      "brandAria": "Ir al inicio",
+      "cta": "Hablemos",
+      "closeMenu": "Cerrar menú",
+      "manifiesto": "Manifiesto",
+      "servicios": "Servicios"
     },
     "form": {
-      "name": "Tu nombre",
-      "namePlaceholder": "Cómo te llamo",
-      "email": "Tu mail",
-      "emailPlaceholder": "tu@mail.com",
-      "subject": "Asunto",
-      "subjectPlaceholder": "Un proyecto, una idea, un hola",
       "message": "Mensaje",
+      "subjectPlaceholder": "Un proyecto, una idea, un hola",
+      "namePlaceholder": "Cómo te llamo",
+      "name": "Tu nombre",
+      "subject": "Asunto",
       "messagePlaceholder": "Contame un poco...",
+      "emailPlaceholder": "tu@mail.com",
       "submit": "Enviar mensaje",
-      "honeypot": "No completar"
-    },
-    "footer": {
-      "helloLabel": "Sigamos en contacto",
-      "title": "HABLEMOS",
-      "accent": ".",
-      "socialLabel": "Encontrame acá",
-      "madeWith": "Hecho con calma ✳",
-      "privacyLabel": "Privacidad"
-    },
-    "modal": {
-      "close": "Cerrar",
-      "videoLink": "Ver video original ↗",
-      "coverCaption": "Imagen principal",
-      "galleryCaption": "Galería",
-      "galleryHint": "Doble clic en una imagen para verla a pantalla completa",
-      "briefLabel": "Brief",
-      "processLabel": "Proceso",
-      "resultLabel": "Resultado",
-      "creditsLabel": "Créditos"
-    },
-    "lightbox": {
-      "close": "Cerrar imagen",
-      "prev": "Imagen anterior",
-      "next": "Imagen siguiente"
+      "honeypot": "No completar",
+      "email": "Tu mail"
     },
     "thanks": {
       "label": "Mensaje enviado",
@@ -155,11 +73,123 @@
       "body": "Ya tengo tu mensaje. Te respondo apenas pueda.",
       "button": "Volver al inicio"
     },
+    "clientsLabel": "Confiaron en mí",
+    "modal": {
+      "processLabel": "Proceso",
+      "coverCaption": "Imagen principal",
+      "galleryCaption": "Galería",
+      "videoLink": "Ver video original ↗",
+      "resultLabel": "Resultado",
+      "close": "Cerrar",
+      "galleryHint": "Doble clic en una imagen para verla a pantalla completa",
+      "creditsLabel": "Créditos",
+      "briefLabel": "Brief"
+    },
+    "scroll": "SCROLL",
+    "sections": {
+      "postsLabel": "Últimas notas",
+      "portfolioIntro": "Branding, fotografía, video y piezas para redes. Una selección de lo que hice con cada cliente.",
+      "aboutLabel": "Sobre mí · 01",
+      "portfolioLabel": "Portfolio · 03",
+      "portfolioTitle": "Trabajos *seleccionados*",
+      "manifestoLabel": "Manifiesto · 05",
+      "contactLabel": "Contacto · 06",
+      "servicesLabel": "Servicios · 02",
+      "newsletterLabel": "La newsletter · 04"
+    },
     "notFound": {
       "label": "Error 404",
       "title": "Esta obra no está.",
       "body": "La página que buscás no existe o se mudó. Volé al inicio y seguí mirando.",
       "button": "Volver al inicio"
+    },
+    "workDetailPrefix": "Ver detalle",
+    "lightbox": {
+      "close": "Cerrar imagen",
+      "prev": "Imagen anterior",
+      "next": "Imagen siguiente"
+    },
+    "personalProject": "Proyecto personal",
+    "brandSub": "Fotografía · Creación de Contenido · Branding ·",
+    "skipLink": "Saltar al contenido",
+    "filtersLabel": "Filtrar trabajos",
+    "footer": {
+      "helloLabel": "Sigamos en contacto",
+      "title": "HABLEMOS",
+      "accent": ".",
+      "socialLabel": "Encontrame acá",
+      "madeWith": "Hecho con amor y furia ✳",
+      "privacyLabel": "Privacidad"
+    },
+    "filters": {
+      "all": "Todo",
+      "branding": "Branding",
+      "fotografia": "Fotografía",
+      "video": "Video",
+      "ilustracion": "Ilustración",
+      "redes": "Redes"
     }
+  },
+  "location": "Córdoba, Argentina",
+  "role": "Fotografía · Creación de Contenido · Branding ·",
+  "hero": {
+    "overlay": "claro",
+    "cta": "Ver trabajos",
+    "note": "Realizador audiovisual, fotógrafo e ilustrador. A veces escribo cosas. Córdoba, Argentina.",
+    "kicker": "Portfolio · 2026",
+    "headline": "TOMØ MEDINA",
+    "cover": "/assets/img/portada.png",
+    "availability": "disponible para proyectos",
+    "overlayOpacity": 0.94,
+    "lead": "Imágenes que cuentan, historias que quedan."
+  },
+  "socialPreview": {
+    "title": "Tomø Medina — Fotografía, cine e ilustración",
+    "description": "Portfolio de Tomø Medina. Realizador audiovisual, fotógrafo e ilustrador de Córdoba, Argentina.",
+    "image": "/assets/img/og-portada.png"
+  },
+  "email": "hola@tomomedina.com",
+  "substackSection": {
+    "eyebrow": "La newsletter",
+    "title": "Escribo sobre lo que veo.",
+    "body": "En mi Substack publico notas sobre fotografía, cine, activismo y oficio. Sin ruido, con calma. Suscribite y te llega directo al mail.",
+    "cta": "Leer el Substack"
+  },
+  "services": {
+    "eyebrow": "Qué hago",
+    "title": "Trabajo en *varios formatos*.",
+    "intro": "De la idea a la pieza final. Elegí el formato que necesita tu proyecto; casi siempre terminan mezclándose.",
+    "items": [
+      {
+        "tag": "01",
+        "name": "Branding",
+        "description": "Identidad, dirección de arte y sistemas visuales para marcas con algo que decir."
+      },
+      {
+        "tag": "02",
+        "name": "Fotografía",
+        "description": "Campaña, retrato y ensayo documental. Luz natural e imagen honesta."
+      },
+      {
+        "tag": "03",
+        "name": "Video",
+        "description": "Comerciales, cortos y edición de material propio. Dirección, cámara y montaje."
+      },
+      {
+        "tag": "04",
+        "name": "Redes sociales",
+        "description": "Carruseles, animaciones y piezas gráficas pensadas para el feed."
+      },
+      {
+        "tag": "05",
+        "name": "Ilustración",
+        "description": "Dibujo y piezas gráficas para editorial, marca y contenido."
+      },
+      {
+        "tag": "06",
+        "name": "Escritura",
+        "description": "Textos, guiones y newsletter. La palabra también construye imagen."
+      }
+    ]
   }
 }
