@@ -64,7 +64,7 @@ Queda en la carpeta `_site/`.
 
 El panel **no aparece en la web**: no hay link en el footer y la página tiene `noindex`. Queda en `/admin/` y además está protegido con **contraseña** (HTTP Basic Auth).
 
-**Contraseña del panel:** vive como variable de entorno `ADMIN_BASIC_PASSWORD` en Netlify (Site configuration → Environment variables), **nunca en el repo**. El build genera el `_headers` con esa clave, así el repo puede ser público sin exponerla. Para cambiarla: `netlify env:set ADMIN_BASIC_PASSWORD "tu-clave"` y re-desplegar (usa solo ASCII, sin acentos ni ñ). Usuario: `admin`.
+**Contraseña del panel:** el Basic-Auth por `_headers` (con la clave en la variable de entorno `ADMIN_BASIC_PASSWORD`, nunca en el repo) es **función Pro de Netlify en cuentas nuevas**; en el plan gratuito Netlify lo ignora. En Free, la protección efectiva es la segunda barrera: el **Login with GitHub** de Decap, que solo acepta cuentas con permiso de escritura en el repo. La URL `/admin/` no está enlazada desde la web y lleva `noindex`.
 
 El estado actual ya quedó configurado así en Netlify (repo público `tomocontenidos-maker/portfolio`, sitio `tomomedina-portfolio`). Después:
 
