@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <rect width="600" height="750" fill="#d8c6a6"/>
+  <rect x="40" y="40" width="520" height="670" fill="none" stroke="#8c7355" stroke-width="2"/>
+  <circle cx="300" cy="300" r="150" fill="#8c7355"/>
+  <path d="M120 700 Q120 470 300 470 Q480 470 480 700 Z" fill="#8c7355"/>
+  <circle cx="300" cy="300" r="150" fill="none" stroke="#f4ecd9" stroke-width="1" opacity=".5"/>
+  <text x="300" y="730" text-anchor="middle" font-family="Courier New, monospace" font-size="14" letter-spacing="6" fill="#5c4a34">TOMØ MEDINA</text>
+</svg>

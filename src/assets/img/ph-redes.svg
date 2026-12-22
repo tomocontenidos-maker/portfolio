@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <rect width="600" height="750" fill="#6b6a4a"/>
+  <rect x="120" y="140" width="360" height="440" fill="#ece1c9" transform="rotate(-6 300 360)"/>
+  <rect x="140" y="120" width="360" height="440" fill="none" stroke="#191a17" stroke-width="3" transform="rotate(5 320 340)"/>
+  <text x="300" y="360" text-anchor="middle" font-family="Georgia, serif" font-size="150" fill="#191a17" transform="rotate(-6 300 360)">↟</text>
+  <text x="300" y="660" text-anchor="middle" font-family="Courier New, monospace" font-size="18" letter-spacing="8" fill="#f4ecd9">REDES SOCIALES</text>
+</svg>

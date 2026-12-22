@@ -1,0 +1,293 @@
+backend:
+  name: github
+  repo: tomocontenidos-maker/portfolio
+  branch: main
+
+# ⚠️ Cambiá TU-USUARIO/TU-REPO por tu usuario y nombre de repo de GitHub.
+# Ejemplo: backend.repo: "tomomedina/portfolio"
+
+site_url: "/"
+locale: "es"
+media_folder: "src/assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "settings"
+    label: "Datos del sitio"
+    files:
+      - name: "general"
+        label: "Textos, contacto y redes"
+        file: "src/_data/settings.json"
+        format: json
+        fields:
+          - { label: "Nombre", name: "name", widget: string }
+          - { label: "Siglas / logo", name: "shortName", widget: string }
+          - { label: "Rol", name: "role", widget: string }
+          - { label: "Ubicación", name: "location", widget: string }
+          - { label: "Mail de contacto", name: "email", widget: string }
+          - { label: "URL de Substack", name: "substack", widget: string }
+
+          - label: "Redes sociales"
+            name: "social"
+            widget: object
+            fields:
+              - { label: "Instagram", name: "instagram", widget: string, required: false }
+              - { label: "YouTube", name: "youtube", widget: string, required: false }
+              - { label: "Vimeo", name: "vimeo", widget: string, required: false }
+              - { label: "Threads", name: "threads", widget: string, required: false }
+              - { label: "LinkedIn", name: "linkedin", widget: string, required: false }
+              - { label: "Spotify / LU5HTG", name: "spotify", widget: string, required: false }
+
+          - label: "Inicio"
+            name: "hero"
+            widget: object
+            fields:
+              - { label: "Imagen de portada (PNG/JPG)", name: "cover", widget: image, required: false }
+              - { label: "Velo para leer el texto", name: "overlay", widget: select, options: ["claro", "oscuro"], hint: "Elegí el que mejor contraste te dé con tu portada." }
+              - { label: "Intensidad del velo (0.5 a 1)", name: "overlayOpacity", widget: number, value_type: float, min: 0.5, max: 1, step: 0.02 }
+              - { label: "Etiqueta", name: "kicker", widget: string }
+              - { label: "Titular", name: "headline", widget: string }
+              - { label: "Frase", name: "lead", widget: string }
+              - { label: "Texto breve", name: "note", widget: text }
+              - { label: "Disponibilidad", name: "availability", widget: string }
+              - { label: "Texto del botón", name: "cta", widget: string }
+
+          - label: "Sobre mí"
+            name: "about"
+            widget: object
+            fields:
+              - { label: "Etiqueta", name: "eyebrow", widget: string }
+              - { label: "Titular", name: "title", widget: string }
+              - { label: "Biografía (se acepta markdown)", name: "body", widget: text }
+              - { label: "Retrato", name: "portrait", widget: image, required: false }
+              - label: "Datos /habilidades"
+                name: "facts"
+                widget: list
+                field: { label: "Dato", name: "fact", widget: string }
+
+          - label: "Servicios"
+            name: "services"
+            widget: object
+            fields:
+              - { label: "Etiqueta", name: "eyebrow", widget: string }
+              - { label: "Titular (podés usar *cursiva*)", name: "title", widget: string }
+              - { label: "Intro", name: "intro", widget: text }
+              - label: "Items"
+                name: "items"
+                widget: list
+                fields:
+                  - { label: "Número", name: "tag", widget: string }
+                  - { label: "Nombre", name: "name", widget: string }
+                  - { label: "Descripción", name: "description", widget: text }
+
+          - label: "Bloque Substack"
+            name: "substackSection"
+            widget: object
+            fields:
+              - { label: "Etiqueta", name: "eyebrow", widget: string }
+              - { label: "Titular", name: "title", widget: string }
+              - { label: "Texto", name: "body", widget: text }
+              - { label: "Texto del botón", name: "cta", widget: string }
+
+          - label: "Bloque contacto"
+            name: "contact"
+            widget: object
+            fields:
+              - { label: "Etiqueta", name: "eyebrow", widget: string }
+              - { label: "Titular", name: "title", widget: string }
+              - { label: "Texto", name: "body", widget: text }
+              - { label: "Nota bajo el formulario", name: "formNote", widget: string }
+
+          - label: "Manifiesto"
+            name: "manifesto"
+            widget: object
+            fields:
+              - { label: "Etiqueta", name: "eyebrow", widget: string }
+              - { label: "Titular", name: "title", widget: string }
+              - { label: "Texto (acepta markdown)", name: "body", widget: text }
+              - { label: "Firma", name: "signature", widget: string }
+
+          - label: "Vista previa al compartir"
+            name: "socialPreview"
+            widget: object
+            fields:
+              - { label: "Título", name: "title", widget: string }
+              - { label: "Descripción", name: "description", widget: text }
+              - { label: "Imagen (1200x630)", name: "image", widget: image, required: false }
+
+          - label: "Privacidad"
+            name: "privacy"
+            widget: object
+            fields:
+              - { label: "Titular", name: "title", widget: string }
+              - { label: "Texto (acepta markdown)", name: "body", widget: text }
+              - { label: "Etiqueta del mail", name: "emailLabel", widget: string }
+
+          - label: "Textos de la interfaz"
+            name: "ui"
+            widget: object
+            fields:
+              - { label: "Accesibilidad: saltar al contenido", name: "skipLink", widget: string }
+              - { label: "Bajada del logo", name: "brandSub", widget: string }
+              - { label: "Indicador de scroll", name: "scroll", widget: string }
+              - { label: "Etiqueta de marcas", name: "clientsLabel", widget: string }
+              - { label: "Prefijo de detalle de trabajo", name: "workDetailPrefix", widget: string }
+              - { label: "Accesibilidad: filtros", name: "filtersLabel", widget: string }
+              - { label: "Cliente por defecto", name: "personalProject", widget: string }
+
+              - label: "Menú"
+                name: "nav"
+                widget: object
+                fields:
+                  - { label: "Accesibilidad: logo", name: "brandAria", widget: string }
+                  - { label: "Accesibilidad: menú", name: "navAria", widget: string }
+                  - { label: "Abrir menú", name: "openMenu", widget: string }
+                  - { label: "Cerrar menú", name: "closeMenu", widget: string }
+                  - { label: "Sobre mí", name: "about", widget: string }
+                  - { label: "Servicios", name: "servicios", widget: string }
+                  - { label: "Portfolio", name: "portfolio", widget: string }
+                  - { label: "Substack", name: "substack", widget: string }
+                  - { label: "Manifiesto", name: "manifiesto", widget: string }
+                  - { label: "Privacidad", name: "privacidad", widget: string }
+                  - { label: "Botón", name: "cta", widget: string }
+
+              - label: "Títulos de sección"
+                name: "sections"
+                widget: object
+                fields:
+                  - { label: "Etiqueta Sobre mí", name: "aboutLabel", widget: string }
+                  - { label: "Etiqueta Servicios", name: "servicesLabel", widget: string }
+                  - { label: "Etiqueta Portfolio", name: "portfolioLabel", widget: string }
+                  - { label: "Titular Portfolio (podés usar *cursiva*)", name: "portfolioTitle", widget: string }
+                  - { label: "Intro Portfolio", name: "portfolioIntro", widget: text }
+                  - { label: "Etiqueta Substack", name: "newsletterLabel", widget: string }
+                  - { label: "Etiqueta últimas notas", name: "postsLabel", widget: string }
+                  - { label: "Etiqueta Manifiesto", name: "manifestoLabel", widget: string }
+                  - { label: "Etiqueta Contacto", name: "contactLabel", widget: string }
+
+              - label: "Botones de filtro"
+                name: "filters"
+                widget: object
+                fields:
+                  - { label: "Todo", name: "all", widget: string }
+                  - { label: "Branding", name: "branding", widget: string }
+                  - { label: "Fotografía", name: "fotografia", widget: string }
+                  - { label: "Video", name: "video", widget: string }
+                  - { label: "Ilustración", name: "ilustracion", widget: string }
+                  - { label: "Redes", name: "redes", widget: string }
+
+              - label: "Formulario de contacto"
+                name: "form"
+                widget: object
+                fields:
+                  - { label: "Nombre", name: "name", widget: string }
+                  - { label: "Nombre (placeholder)", name: "namePlaceholder", widget: string }
+                  - { label: "Mail", name: "email", widget: string }
+                  - { label: "Mail (placeholder)", name: "emailPlaceholder", widget: string }
+                  - { label: "Asunto", name: "subject", widget: string }
+                  - { label: "Asunto (placeholder)", name: "subjectPlaceholder", widget: string }
+                  - { label: "Mensaje", name: "message", widget: string }
+                  - { label: "Mensaje (placeholder)", name: "messagePlaceholder", widget: string }
+                  - { label: "Botón enviar", name: "submit", widget: string }
+                  - { label: "Anti-spam", name: "honeypot", widget: string }
+
+              - label: "Footer"
+                name: "footer"
+                widget: object
+                fields:
+                  - { label: "Etiqueta", name: "helloLabel", widget: string }
+                  - { label: "Titular", name: "title", widget: string }
+                  - { label: "Punto de acento", name: "accent", widget: string }
+                  - { label: "Etiqueta de redes", name: "socialLabel", widget: string }
+                  - { label: "Texto final", name: "madeWith", widget: string }
+                  - { label: "Link de privacidad", name: "privacyLabel", widget: string }
+
+              - label: "Ventana de trabajo"
+                name: "modal"
+                widget: object
+                fields:
+                  - { label: "Cerrar", name: "close", widget: string }
+                  - { label: "Link al video", name: "videoLink", widget: string }
+                  - { label: "Etiqueta imagen principal", name: "coverCaption", widget: string }
+                  - { label: "Etiqueta de galería", name: "galleryCaption", widget: string }
+                  - { label: "Ayuda de la galería", name: "galleryHint", widget: string }
+                  - { label: "Etiqueta Brief", name: "briefLabel", widget: string }
+                  - { label: "Etiqueta Proceso", name: "processLabel", widget: string }
+                  - { label: "Etiqueta Resultado", name: "resultLabel", widget: string }
+                  - { label: "Etiqueta Créditos", name: "creditsLabel", widget: string }
+
+              - label: "Visor a pantalla completa"
+                name: "lightbox"
+                widget: object
+                fields:
+                  - { label: "Cerrar", name: "close", widget: string }
+                  - { label: "Anterior", name: "prev", widget: string }
+                  - { label: "Siguiente", name: "next", widget: string }
+
+              - label: "Página de gracias"
+                name: "thanks"
+                widget: object
+                fields:
+                  - { label: "Etiqueta", name: "label", widget: string }
+                  - { label: "Titular", name: "title", widget: string }
+                  - { label: "Punto de acento", name: "accent", widget: string }
+                  - { label: "Texto", name: "body", widget: text }
+                  - { label: "Botón", name: "button", widget: string }
+
+              - label: "Página no encontrada"
+                name: "notFound"
+                widget: object
+                fields:
+                  - { label: "Etiqueta", name: "label", widget: string }
+                  - { label: "Titular", name: "title", widget: string }
+                  - { label: "Texto", name: "body", widget: text }
+                  - { label: "Botón", name: "button", widget: string }
+
+  - name: "works"
+    label: "Trabajos"
+    folder: "src/content/works"
+    create: true
+    slug: "{{field.title}}"
+    fields:
+      - { label: "Permalink", name: "permalink", widget: hidden, default: false }
+      - { label: "Título", name: "title", widget: string }
+      - { label: "Categoría", name: "category", widget: select, options: ["branding", "fotografia", "video", "ilustracion", "redes"] }
+      - { label: "Subcategoría (ej. Carruseles, Comerciales, Edición)", name: "subcategory", widget: string, required: false }
+      - { label: "Cliente", name: "client", widget: string, required: false }
+      - { label: "Año", name: "year", widget: number, value_type: string, min: 2010, max: 2035 }
+      - { label: "Orden (mayor aparece primero)", name: "order", widget: number, default: 0 }
+      - { label: "Descripción", name: "description", widget: text, required: false }
+      - { label: "Brief (acepta markdown)", name: "brief", widget: text, required: false }
+      - { label: "Proceso (acepta markdown)", name: "process", widget: text, required: false }
+      - { label: "Resultado (acepta markdown)", name: "result", widget: text, required: false }
+      - { label: "Créditos (acepta markdown)", name: "credits", widget: text, required: false }
+      - { label: "Imagen de portada", name: "cover", widget: image, required: false }
+      - { label: "URL de video (YouTube/Vimeo)", name: "video", widget: string, required: false }
+      - label: "Galería de imágenes"
+        name: "gallery"
+        widget: list
+        required: false
+        field: { label: "Imagen", name: "image", widget: image }
+
+  - name: "brands"
+    label: "Marcas que confiaron en mí"
+    folder: "src/content/brands"
+    create: true
+    slug: "{{field.name}}"
+    fields:
+      - { label: "Permalink", name: "permalink", widget: hidden, default: false }
+      - { label: "Nombre", name: "name", widget: string }
+      - { label: "Logo PNG (si faltara, se usa un placeholder)", name: "logo", widget: image, required: false }
+      - { label: "Orden", name: "order", widget: number, default: 0 }
+
+  - name: "posts"
+    label: "Últimos posts de Substack"
+    folder: "src/content/posts"
+    create: true
+    slug: "{{field.title}}"
+    fields:
+      - { label: "Permalink", name: "permalink", widget: hidden, default: false }
+      - { label: "Título", name: "title", widget: string }
+      - { label: "URL del post", name: "url", widget: string }
+      - { label: "Fecha", name: "date", widget: datetime }
+      - { label: "Extracto", name: "excerpt", widget: text, required: false }

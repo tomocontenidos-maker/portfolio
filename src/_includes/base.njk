@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% if title %}{{ title }} · {% endif %}{{ settings.name }}</title>
+    <meta name="description" content="{{ settings.hero.lead }} — {{ settings.role }}." />
+    {% set ogTitle = settings.socialPreview.title %}
+    {% if title and title != "Inicio" %}{% set ogTitle = title ~ " · " ~ settings.name %}{% endif %}
+    <link rel="canonical" href="{{ siteUrl }}{{ page.url }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{ settings.name }}" />
+    <meta property="og:title" content="{{ ogTitle }}" />
+    <meta property="og:description" content="{{ settings.socialPreview.description }}" />
+    <meta property="og:image" content="{{ siteUrl }}{{ settings.socialPreview.image }}" />
+    <meta property="og:url" content="{{ siteUrl }}{{ page.url }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ ogTitle }}" />
+    <meta name="twitter:description" content="{{ settings.socialPreview.description }}" />
+    <meta name="twitter:image" content="{{ siteUrl }}{{ settings.socialPreview.image }}" />
+    <meta name="theme-color" content="#191a17" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23191a17'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia' font-size='36' fill='%23f4ecd9'%3ET%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=4" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{{ settings.ui.skipLink }}</a>
+
+    {% include "header.njk" %}
+
+    <main id="main">{{ content | safe }}</main>
+
+    {% include "footer.njk" %}
+
+    <div class="modal" id="work-modal" hidden>
+      <div class="modal__backdrop" data-close></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal__close" type="button" data-close aria-label="{{ settings.ui.modal.close }}">✕</button>
+        <div class="modal__content"></div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <div class="lightbox__stage">
+        <img class="lightbox__image" src="" alt="" />
+        <img class="lightbox__image lightbox__image--incoming" src="" alt="" aria-hidden="true" />
+      </div>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="{{ settings.ui.lightbox.prev }}">‹</button>
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="{{ settings.ui.lightbox.next }}">›</button>
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="{{ settings.ui.lightbox.close }}">✕</button>
+      <p class="lightbox__counter mono"><span data-lightbox-current>1</span> / <span data-lightbox-total>1</span></p>
+    </div>
+
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

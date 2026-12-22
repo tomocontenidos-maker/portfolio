@@ -1,0 +1,15 @@
+---
+layout: base
+title: "Privacidad"
+permalink: "/privacidad/"
+---
+
+<section class="section legal">
+  <div class="shell legal__inner">
+    <p class="mono label">{{ settings.ui.nav.privacidad }}</p>
+    <h1 class="section-title">{{ settings.privacy.title }}</h1>
+    <div class="prose">{{ settings.privacy.body | markdown | safe }}</div>
+    <p class="mono legal__mail-label">{{ settings.privacy.emailLabel }}</p>
+    <a class="contact__mail" href="mailto:{{ settings.email }}">{{ settings.email }} ↗</a>
+  </div>
+</section>

@@ -1,0 +1,271 @@
+---
+layout: base
+title: "Inicio"
+---
+
+{# HERO #}
+<section class="hero{% if settings.hero.overlay == 'oscuro' %} hero--dark{% endif %}" id="inicio">
+  {% if settings.hero.cover %}
+    <div class="hero__cover{% if settings.hero.overlay == 'oscuro' %} hero__cover--dark{% endif %}" aria-hidden="true" style="--scrim: {{ settings.hero.overlayOpacity }};">
+      <img src="{{ settings.hero.cover }}" alt="" />
+    </div>
+  {% endif %}
+  <div class="shell">
+    <div class="hero__top">
+      <p class="mono label reveal">{{ settings.hero.kicker }}</p>
+      <p class="mono label hero__location reveal">{{ settings.location }} · {{ settings.hero.availability }}</p>
+    </div>
+
+    <h1 class="hero__title reveal">{{ settings.hero.headline }}</h1>
+
+    <div class="hero__bottom">
+      <p class="hero__lead reveal">{{ settings.hero.lead }}</p>
+      <div class="hero__side reveal">
+        <p>{{ settings.hero.note }}</p>
+        <a class="button button--dark" href="#portfolio">{{ settings.hero.cta }} <span aria-hidden="true">↘</span></a>
+      </div>
+    </div>
+
+    <div class="hero__scroll mono" aria-hidden="true"><span>{{ settings.ui.scroll }}</span><i></i></div>
+  </div>
+</section>
+
+{# MARCAS #}
+<section class="clients" aria-label="{{ settings.ui.clientsLabel }}: {{ settings.name }}">
+  <p class="mono label clients__label">{{ settings.ui.clientsLabel }}</p>
+  <div class="marquee">
+    <div class="marquee__track">
+      {% for brand in collections.brands %}
+        <span class="marquee__item">
+          <img src="{{ brand.data.logo or '/assets/img/logos/logo-default.png' }}" alt="{{ brand.data.name }}" />
+          <span class="marquee__star" aria-hidden="true">✳</span>
+        </span>
+      {% endfor %}
+    </div>
+    <div class="marquee__track" aria-hidden="true">
+      {% for brand in collections.brands %}
+        <span class="marquee__item">
+          <img src="{{ brand.data.logo or '/assets/img/logos/logo-default.png' }}" alt="" />
+          <span class="marquee__star">✳</span>
+        </span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# SOBRE MÍ #}
+<section class="section about" id="sobre-mi">
+  <div class="shell about__grid">
+    <div class="about__media reveal">
+      <div class="about__frame">
+        <img src="{{ settings.about.portrait }}" alt="{{ settings.name }}" loading="lazy" />
+      </div>
+      <p class="mono about__caption">{{ settings.role }}</p>
+    </div>
+
+    <div class="about__text reveal">
+      <p class="mono label">{{ settings.ui.sections.aboutLabel }}</p>
+      <h2 class="section-title about__title">{{ settings.about.title }}</h2>
+      <div class="prose">{{ settings.about.body | markdown | safe }}</div>
+      <ul class="facts">
+        {% for fact in settings.about.facts %}<li>{{ fact }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{# SERVICIOS #}
+<section class="section services" id="servicios">
+  <div class="shell">
+    <div class="section-head reveal">
+      <p class="mono label">{{ settings.ui.sections.servicesLabel }}</p>
+      <h2 class="section-title">{{ settings.services.title | markdownInline | safe }}</h2>
+      <p class="section-intro">{{ settings.services.intro }}</p>
+    </div>
+    <div class="services__grid">
+      {% for item in settings.services.items %}
+        <article class="service reveal">
+          <span class="mono service__tag">{{ item.tag }} /</span>
+          <h3 class="service__name">{{ item.name }}</h3>
+          <p class="service__description">{{ item.description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# PORTFOLIO #}
+<section class="section portfolio" id="portfolio">
+  <div class="shell">
+    <div class="section-head reveal">
+      <p class="mono label">{{ settings.ui.sections.portfolioLabel }}</p>
+      <h2 class="section-title">{{ settings.ui.sections.portfolioTitle | markdownInline | safe }}</h2>
+      <p class="section-intro">{{ settings.ui.sections.portfolioIntro }}</p>
+    </div>
+
+    <div class="filters reveal" role="group" aria-label="{{ settings.ui.filtersLabel }}">
+      <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">{{ settings.ui.filters.all }} <sup>{{ collections.works.length }}</sup></button>
+      <button class="filter" type="button" data-filter="branding" aria-pressed="false">{{ settings.ui.filters.branding }}</button>
+      <button class="filter" type="button" data-filter="fotografia" aria-pressed="false">{{ settings.ui.filters.fotografia }}</button>
+      <button class="filter" type="button" data-filter="video" aria-pressed="false">{{ settings.ui.filters.video }}</button>
+      <button class="filter" type="button" data-filter="ilustracion" aria-pressed="false">{{ settings.ui.filters.ilustracion }}</button>
+      <button class="filter" type="button" data-filter="redes" aria-pressed="false">{{ settings.ui.filters.redes }}</button>
+    </div>
+
+    <div class="work-grid" id="work-grid">
+      {% for work in collections.works %}
+        {% set label = work.data.category | catLabel %}
+        <article class="work reveal" data-category="{{ work.data.category }}">
+          <button class="work__button" type="button" aria-label="{{ settings.ui.workDetailPrefix }}: {{ work.data.title }}" data-work="{{ loop.index }}">
+            <span class="work__media">
+              {% if work.data.cover %}
+                <img src="{{ work.data.cover }}" alt="{{ work.data.title }}" loading="lazy" />
+              {% else %}
+                <span class="work__placeholder" aria-hidden="true">{{ loop.index }}</span>
+              {% endif %}
+              {% if work.data.video %}<span class="work__play" aria-hidden="true">▶</span>{% endif %}
+            </span>
+            <span class="work__info">
+              <span class="work__title">{{ work.data.title }}</span>
+              <span class="work__meta mono">{{ label }}{% if work.data.subcategory %} · {{ work.data.subcategory }}{% endif %}</span>
+            </span>
+          </button>
+          <template class="work__detail">
+            <div class="detail">
+              <p class="mono label">{{ label }} · {{ work.data.client or settings.ui.personalProject }} · {{ work.data.year }}</p>
+              <h3 id="modal-title">{{ work.data.title }}</h3>
+              {% if work.data.description %}<div class="detail__body prose">{{ work.data.description | markdown | safe }}</div>{% endif %}
+
+              {% if work.data.brief or work.data.process or work.data.result or work.data.credits %}
+                <div class="detail__case">
+                  {% if work.data.brief %}
+                    <div class="case__row">
+                      <p class="mono label case__label">{{ settings.ui.modal.briefLabel }}</p>
+                      <div class="prose">{{ work.data.brief | markdown | safe }}</div>
+                    </div>
+                  {% endif %}
+                  {% if work.data.process %}
+                    <div class="case__row">
+                      <p class="mono label case__label">{{ settings.ui.modal.processLabel }}</p>
+                      <div class="prose">{{ work.data.process | markdown | safe }}</div>
+                    </div>
+                  {% endif %}
+                  {% if work.data.result %}
+                    <div class="case__row">
+                      <p class="mono label case__label">{{ settings.ui.modal.resultLabel }}</p>
+                      <div class="prose">{{ work.data.result | markdown | safe }}</div>
+                    </div>
+                  {% endif %}
+                  {% if work.data.credits %}
+                    <div class="case__row">
+                      <p class="mono label case__label">{{ settings.ui.modal.creditsLabel }}</p>
+                      <div class="prose">{{ work.data.credits | markdown | safe }}</div>
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+
+              {# Video se muestra solo; si no hay video, va la imagen principal. #}
+              {% if work.data.video %}
+                <div class="detail__video" data-video="{{ work.data.video }}">
+                  <a href="{{ work.data.video }}" target="_blank" rel="noopener noreferrer">{{ settings.ui.modal.videoLink }}</a>
+                </div>
+              {% elif work.data.cover %}
+                <figure class="detail__cover">
+                  <img src="{{ work.data.cover }}" alt="{{ work.data.title }}" />
+                  <figcaption class="mono">{{ settings.ui.modal.coverCaption }}</figcaption>
+                </figure>
+              {% endif %}
+
+              {% if work.data.gallery.length %}
+                <p class="mono label detail__gallery-label">{{ settings.ui.modal.galleryCaption }}</p>
+                <p class="mono detail__hint">{{ settings.ui.modal.galleryHint }}</p>
+                <div class="detail__gallery">
+                  {% for image in work.data.gallery %}
+                    <figure><img src="{{ image.image }}" alt="{{ work.data.title }}" loading="lazy" /></figure>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          </template>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# SUBSTACK #}
+<section class="section newsletter" id="newsletter">
+  <div class="shell newsletter__grid">
+    <div class="newsletter__main reveal">
+      <p class="mono label">{{ settings.ui.sections.newsletterLabel }}</p>
+      <h2 class="section-title">{{ settings.substackSection.title }}</h2>
+      <div class="prose">{{ settings.substackSection.body | markdown | safe }}</div>
+      <a class="button button--light" href="{{ settings.substack }}" target="_blank" rel="noopener noreferrer">{{ settings.substackSection.cta }} <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="newsletter__posts reveal">
+      <p class="mono label">{{ settings.ui.sections.postsLabel }}</p>
+      <ul class="post-list">
+        {% for post in collections.posts %}
+          <li>
+            <a href="{{ post.data.url }}" target="_blank" rel="noopener noreferrer">
+              <span class="post-list__date mono">{{ post.data.date }}</span>
+              <span class="post-list__title">{{ post.data.title }}</span>
+              {% if post.data.excerpt %}<span class="post-list__excerpt">{{ post.data.excerpt }}</span>{% endif %}
+              <span class="post-list__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{# MANIFIESTO #}
+<section class="section manifesto" id="manifiesto">
+  <div class="shell manifesto__inner reveal">
+    <p class="mono label">{{ settings.ui.sections.manifestoLabel }} · {{ settings.manifesto.eyebrow }}</p>
+    <h2 class="manifesto__title">{{ settings.manifesto.title }}</h2>
+    <div class="prose manifesto__body">{{ settings.manifesto.body | markdown | safe }}</div>
+    <p class="mono manifesto__signature">{{ settings.manifesto.signature }}</p>
+    <span class="manifesto__star" aria-hidden="true">✳</span>
+  </div>
+</section>
+
+{# CONTACTO #}
+<section class="section contact" id="contacto">
+  <div class="shell contact__grid">
+    <div class="contact__intro reveal">
+      <p class="mono label">{{ settings.ui.sections.contactLabel }}</p>
+      <h2 class="section-title">{{ settings.contact.title }}</h2>
+      <div class="prose">{{ settings.contact.body | markdown | safe }}</div>
+      <a class="contact__mail" href="mailto:{{ settings.email }}">{{ settings.email }} ↗</a>
+    </div>
+
+    <form class="contact__form reveal" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias/">
+      <input type="hidden" name="form-name" value="contacto" />
+      <p class="honey" hidden><label>{{ settings.ui.form.honeypot }}: <input name="bot-field" /></label></p>
+
+      <div class="field">
+        <label for="nombre">{{ settings.ui.form.name }}</label>
+        <input id="nombre" name="nombre" type="text" required autocomplete="name" placeholder="{{ settings.ui.form.namePlaceholder }}" />
+      </div>
+      <div class="field">
+        <label for="email">{{ settings.ui.form.email }}</label>
+        <input id="email" name="email" type="email" required autocomplete="email" placeholder="{{ settings.ui.form.emailPlaceholder }}" />
+      </div>
+      <div class="field">
+        <label for="asunto">{{ settings.ui.form.subject }}</label>
+        <input id="asunto" name="asunto" type="text" placeholder="{{ settings.ui.form.subjectPlaceholder }}" />
+      </div>
+      <div class="field">
+        <label for="mensaje">{{ settings.ui.form.message }}</label>
+        <textarea id="mensaje" name="mensaje" rows="4" required placeholder="{{ settings.ui.form.messagePlaceholder }}"></textarea>
+      </div>
+
+      <button class="button button--dark" type="submit">{{ settings.ui.form.submit }} <span aria-hidden="true">↗</span></button>
+      <p class="mono form-note">{{ settings.contact.formNote }}</p>
+    </form>
+  </div>
+</section>

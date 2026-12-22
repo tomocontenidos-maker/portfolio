@@ -1,0 +1,13 @@
+---
+layout: base
+title: "Gracias"
+---
+
+<section class="thanks">
+  <div class="shell thanks__inner">
+    <p class="mono label">{{ settings.ui.thanks.label }}</p>
+    <h1 class="section-title">{{ settings.ui.thanks.title }}<span class="accent">{{ settings.ui.thanks.accent }}</span></h1>
+    <p class="prose">{{ settings.ui.thanks.body | markdown | safe }}</p>
+    <a class="button button--dark" href="/">{{ settings.ui.thanks.button }} <span aria-hidden="true">↗</span></a>
+  </div>
+</section>

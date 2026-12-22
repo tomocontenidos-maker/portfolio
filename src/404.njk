@@ -1,0 +1,14 @@
+---
+layout: base
+title: "404"
+permalink: "/404.html"
+---
+
+<section class="thanks">
+  <div class="shell thanks__inner">
+    <p class="mono label">{{ settings.ui.notFound.label }}</p>
+    <h1 class="section-title">{{ settings.ui.notFound.title }}</h1>
+    <p class="prose">{{ settings.ui.notFound.body | markdown | safe }}</p>
+    <a class="button button--dark" href="/">{{ settings.ui.notFound.button }} <span aria-hidden="true">↗</span></a>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+<header class="site-header" id="top">
+  <div class="shell header__inner">
+    <a class="brand" href="/#inicio" aria-label="{{ settings.name }} — {{ settings.ui.nav.brandAria }}">
+      <span class="brand__mark">{{ settings.shortName }}</span>
+      <span class="brand__sub">{{ settings.ui.brandSub }}</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="{{ settings.ui.nav.navAria }}">
+      <a href="/#sobre-mi">{{ settings.ui.nav.about }}</a>
+      <a href="/#servicios">{{ settings.ui.nav.servicios }}</a>
+      <a href="/#portfolio">{{ settings.ui.nav.portfolio }}</a>
+      <a href="/#newsletter">{{ settings.ui.nav.substack }}</a>
+      <a href="/#manifiesto">{{ settings.ui.nav.manifiesto }}</a>
+      <a class="nav__cta" href="/#contacto">{{ settings.ui.nav.cta }} ↗</a>
+    </nav>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-controls="nav"
+      aria-expanded="false"
+      aria-label="{{ settings.ui.nav.openMenu }}"
+      data-open-label="{{ settings.ui.nav.openMenu }}"
+      data-close-label="{{ settings.ui.nav.closeMenu }}"
+    >
+      <span></span><span></span>
+    </button>
+  </div>
+</header>

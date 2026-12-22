@@ -1,0 +1,31 @@
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer__top">
+      <div class="footer__hello reveal">
+        <p class="mono label">{{ settings.ui.footer.helloLabel }}</p>
+        <h2 class="footer__title">{{ settings.ui.footer.title }}<span class="accent">{{ settings.ui.footer.accent }}</span></h2>
+        <a class="footer__mail" href="mailto:{{ settings.email }}">{{ settings.email }} ↗</a>
+      </div>
+
+      <div class="footer__links reveal">
+        <p class="mono label">{{ settings.ui.footer.socialLabel }}</p>
+        <ul class="footer__social">
+          {% if settings.social.instagram %}<li><a href="{{ settings.social.instagram }}" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>{% endif %}
+          {% if settings.social.youtube %}<li><a href="{{ settings.social.youtube }}" target="_blank" rel="noopener noreferrer">YouTube ↗</a></li>{% endif %}
+          {% if settings.social.vimeo %}<li><a href="{{ settings.social.vimeo }}" target="_blank" rel="noopener noreferrer">Vimeo ↗</a></li>{% endif %}
+          {% if settings.social.threads %}<li><a href="{{ settings.social.threads }}" target="_blank" rel="noopener noreferrer">Threads ↗</a></li>{% endif %}
+          {% if settings.social.linkedin %}<li><a href="{{ settings.social.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>{% endif %}
+          {% if settings.social.spotify %}<li><a href="{{ settings.social.spotify }}" target="_blank" rel="noopener noreferrer">LU5HTG / Spotify ↗</a></li>{% endif %}
+          {% if settings.substack %}<li><a href="{{ settings.substack }}" target="_blank" rel="noopener noreferrer">Substack ↗</a></li>{% endif %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© <span data-year></span> {{ settings.name }}</span>
+      <span>{{ settings.location }}</span>
+      <span>{{ settings.ui.footer.madeWith }}</span>
+      <a href="/privacidad/" class="footer__admin">{{ settings.ui.footer.privacyLabel }}</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <rect width="600" height="750" fill="#191a17"/>
+  <circle cx="300" cy="330" r="172" fill="none" stroke="#f4ecd9" stroke-width="2"/>
+  <circle cx="300" cy="330" r="108" fill="none" stroke="#a6402b" stroke-width="2"/>
+  <circle cx="300" cy="330" r="44" fill="#a6402b"/>
+  <path d="M300 158 L300 502 M128 330 L472 330 M179 209 L421 451 M421 209 L179 451" stroke="#f4ecd9" stroke-width="1" opacity=".35"/>
+  <text x="60" y="650" font-family="Courier New, monospace" font-size="17" letter-spacing="6" fill="#f4ecd9">FOTOGRAFÍA</text>
+  <text x="540" y="650" text-anchor="end" font-family="Courier New, monospace" font-size="17" letter-spacing="6" fill="#f4ecd9">02 / 04</text>
+</svg>
