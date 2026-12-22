@@ -7,7 +7,7 @@ title: "Inicio"
 <section class="hero{% if settings.hero.overlay == 'oscuro' %} hero--dark{% endif %}" id="inicio">
   {% if settings.hero.cover %}
     <div class="hero__cover{% if settings.hero.overlay == 'oscuro' %} hero__cover--dark{% endif %}" aria-hidden="true" style="--scrim: {{ settings.hero.overlayOpacity }};">
-      <img src="{{ settings.hero.cover }}" alt="" />
+      <img src="{{ settings.hero.cover | webp }}" alt="" />
     </div>
   {% endif %}
   <div class="shell">
@@ -36,16 +36,18 @@ title: "Inicio"
   <div class="marquee">
     <div class="marquee__track">
       {% for brand in collections.brands %}
+        {% set logo = brand.data.logo or '/assets/img/logos/logo-default.png' %}
         <span class="marquee__item">
-          <img src="{{ brand.data.logo or '/assets/img/logos/logo-default.png' }}" alt="{{ brand.data.name }}" />
+          <img src="{{ logo | webp }}" alt="{{ brand.data.name }}" />
           <span class="marquee__star" aria-hidden="true">✳</span>
         </span>
       {% endfor %}
     </div>
     <div class="marquee__track" aria-hidden="true">
       {% for brand in collections.brands %}
+        {% set logo = brand.data.logo or '/assets/img/logos/logo-default.png' %}
         <span class="marquee__item">
-          <img src="{{ brand.data.logo or '/assets/img/logos/logo-default.png' }}" alt="" />
+          <img src="{{ logo | webp }}" alt="" />
           <span class="marquee__star">✳</span>
         </span>
       {% endfor %}
@@ -58,7 +60,7 @@ title: "Inicio"
   <div class="shell about__grid">
     <div class="about__media reveal">
       <div class="about__frame">
-        <img src="{{ settings.about.portrait }}" alt="{{ settings.name }}" loading="lazy" />
+        <img src="{{ settings.about.portrait | webp }}" alt="{{ settings.name }}" loading="lazy" />
       </div>
       <p class="mono about__caption">{{ settings.role }}</p>
     </div>
@@ -119,7 +121,7 @@ title: "Inicio"
           <button class="work__button" type="button" aria-label="{{ settings.ui.workDetailPrefix }}: {{ work.data.title }}" data-work="{{ loop.index }}">
             <span class="work__media">
               {% if work.data.cover %}
-                <img src="{{ work.data.cover }}" alt="{{ work.data.title }}" loading="lazy" />
+                <img src="{{ work.data.cover | webp }}" alt="{{ work.data.title }}" loading="lazy" />
               {% else %}
                 <span class="work__placeholder" aria-hidden="true">{{ loop.index }}</span>
               {% endif %}
@@ -172,7 +174,7 @@ title: "Inicio"
                 </div>
               {% elif work.data.cover %}
                 <figure class="detail__cover">
-                  <img src="{{ work.data.cover }}" alt="{{ work.data.title }}" />
+                  <img src="{{ work.data.cover | webp }}" alt="{{ work.data.title }}" />
                   <figcaption class="mono">{{ settings.ui.modal.coverCaption }}</figcaption>
                 </figure>
               {% endif %}
@@ -182,7 +184,7 @@ title: "Inicio"
                 <p class="mono detail__hint">{{ settings.ui.modal.galleryHint }}</p>
                 <div class="detail__gallery">
                   {% for image in work.data.gallery %}
-                    <figure><img src="{{ image.image }}" alt="{{ work.data.title }}" loading="lazy" /></figure>
+                    <figure><img src="{{ image.image | webp }}" alt="{{ work.data.title }}" loading="lazy" /></figure>
                   {% endfor %}
                 </div>
               {% endif %}

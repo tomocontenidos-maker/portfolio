@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const markdownIt = require("markdown-it")({ html: false });
 
 module.exports = function (eleventyConfig) {
@@ -9,6 +11,45 @@ module.exports = function (eleventyConfig) {
   // Markdown simple para los textos editables desde el panel
   eleventyConfig.addFilter("markdown", (value) => markdownIt.render(String(value || "")));
   eleventyConfig.addFilter("markdownInline", (value) => markdownIt.renderInline(String(value || "")));
+
+  // Imágenes: el sitio publicado usa WebP (se convierte en cada build con sharp).
+  // El original queda en el repo; en _site solo queda la versión .webp (salvo og).
+  eleventyConfig.addFilter("webp", (value) => {
+    if (!value || typeof value !== "string") return value;
+    return /\.(jpe?g|png)$/i.test(value) ? value.replace(/\.(jpe?g|png)$/i, ".webp") : value;
+  });
+
+  eleventyConfig.on("eleventy.after", async () => {
+    let sharp;
+    try {
+      sharp = require("sharp");
+    } catch {
+      return;
+    }
+    const skip = new Set(["og-portada.png"]); // la preview social queda PNG
+    async function walk(dir) {
+      const entries = await fs.promises.readdir(dir, { withFileTypes: true });
+      for (const entry of entries) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          await walk(full);
+        } else if (/\.(jpe?g|png)$/i.test(entry.name) && !skip.has(entry.name)) {
+          const out = full.replace(/\.(jpe?g|png)$/i, ".webp");
+          try {
+            await sharp(full)
+              .resize({ width: 2000, withoutEnlargement: true })
+              .webp({ quality: 80 })
+              .toFile(out);
+            await fs.promises.unlink(full);
+          } catch (err) {
+            console.warn("WebP sin convertir:", entry.name, err.message);
+            try { await fs.promises.unlink(out); } catch {}
+          }
+        }
+      }
+    }
+    await walk(path.join(__dirname, "_site", "assets"));
+  });
 
   // Archivos estáticos que llegan tal cual al sitio final
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
