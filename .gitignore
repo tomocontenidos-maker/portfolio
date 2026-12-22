@@ -4,3 +4,6 @@ _site/
 *.log
 .env
 .netlify/
+
+# Paquete local para hosting propio (no versionar)
+para-hosting/
